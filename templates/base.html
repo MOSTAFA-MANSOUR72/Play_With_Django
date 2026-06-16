@@ -1,0 +1,35 @@
+{% load static bootstrap5 %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}My Django Site{% endblock %}</title>
+    {% bootstrap_css %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <div class="container-fluid d-flex align-items-center">
+        <a class="navbar-brand" href="/">Django Day1</a>
+        <div class="flex-grow-1 d-flex justify-content-center">
+          <a class="nav-link" href="/posts/">Posts</a>
+        </div>
+        <div>
+          <a class="nav-link" href="/">Home</a>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mt-4">{% block content %}{% endblock %}</main>
+
+    <footer class="text-center py-3 mt-4">
+      <div class="container">
+        <span class="text-muted">&copy; ITI Django Site</span>
+      </div>
+    </footer>
+
+    {% bootstrap_javascript %} {% block extra_js %}{% endblock %}
+  </body>
+</html>

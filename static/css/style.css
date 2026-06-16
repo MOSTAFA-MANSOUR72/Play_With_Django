@@ -1,0 +1,231 @@
+:root {
+  --primary: #007bff;
+  --secondary: #6c757d;
+  --success: #28a745;
+  --danger: #dc3545;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  background-color: #f8f9fa;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: #212529;
+  font-weight: 600;
+}
+
+.navbar {
+  background-color: #fff !important;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+  color: #212529 !important;
+  font-weight: 500;
+}
+
+.nav-link:hover {
+  color: var(--primary) !important;
+}
+
+footer {
+  background-color: #343a40;
+  color: #ffffff;
+}
+
+/* Post Card Styling */
+.card {
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  height: 600px;
+  overflow: hidden;
+}
+
+.card:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+  color: #212529;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.card-subtitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6c757d !important;
+  text-transform: capitalize;
+}
+
+.card-text {
+  font-size: 1rem;
+  color: #495057;
+  line-height: 1.6;
+  max-height: 100px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+
+.card-footer {
+  background-color: #f8f9fa;
+  border-top: 1px solid #e9ecef;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-footer .btn {
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  border: none;
+}
+
+.card-footer .btn-primary {
+  background-color: var(--primary);
+}
+
+.card-footer .btn-primary:hover {
+  background-color: #0056b3;
+  box-shadow: 0 4px 12px rgba(0, 119, 255, 0.3);
+}
+
+/* Additional styles for post pages, forms and comments */
+.jumbotron {
+  background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.04);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  margin-right: 0.25rem;
+}
+
+.comment-section {
+  margin-top: 1.5rem;
+}
+
+.comment-section h4 {
+  margin-bottom: 0.75rem;
+}
+
+.list-group-item strong {
+  margin-right: 0.5rem;
+}
+
+.comment-form textarea,
+.post-form textarea,
+.post-form input[type="text"],
+.post-form input[type="file"],
+.post-form select {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid #e3e7eb;
+  background-color: #fff;
+  box-shadow: inset 0 1px 2px rgba(16,24,40,0.02);
+  font-size: 1rem;
+}
+
+.post-form label,
+.comment-form label {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.btn-primary,
+.btn-success,
+.btn-danger {
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+}
+
+.post-meta {
+  color: var(--secondary);
+  font-size: 0.9rem;
+}
+
+/* Make cards layout adapt better on smaller screens */
+@media (max-width: 768px) {
+  .card img {
+    height: 200px;
+  }
+  .card {
+    height: auto;
+  }
+}
+
+/* Ensure forms inside our templates look tidy */
+.post-form form,
+.comment-form form {
+  max-width: 720px;
+}
+
+.muted {
+  color: #6c757d;
+}
+
+/* Tags multi-select styling */
+.tags-select-wrapper {
+  max-width: 400px;
+}
+.tags-select-wrapper select[multiple] {
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  padding: 0.375rem;
+  min-height: 180px;
+}
+.tags-select-wrapper select[multiple] option {
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 2px;
+}
+.tags-select-wrapper select[multiple] option:hover {
+  background-color: #f0f7ff;
+}
+.tags-select-wrapper select[multiple] option:checked {
+  background-color: #0d6efd;
+  color: #fff;
+}

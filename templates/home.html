@@ -1,0 +1,31 @@
+{% extends "base.html" %} 
+{% block title %}Home{% endblock %} 
+{% block content %}
+<div class="jumbotron">
+  <h1 class="display-4">Welcome to My Django Site!</h1>
+  <p class="lead">This is a simple home page to demonstrate Django templates and Bootstrap styling.</p>
+  <hr class="my-4">
+  <p>Explore the Available posts.</p>
+  <div class="row my-4">
+    {% for p in posts %}
+      <div class="col-md-4">
+        <div class="card mb-4">
+          <div class="card-body">
+            <h5 class="card-title">{{ p.title }}</h5>
+            <p class="card-text">{{ p.content|truncatechars:100 }}</p>
+            <div class="mb-3">
+              {% if p.image %}
+                <img src="{{ p.image.url }}" alt="Post Image" class="img-fluid">
+              {% else %}
+                <p>No image available for this post.</p>
+              {% endif %}
+            </div>
+            <a href="{% url 'post_detail' p.pk %}" class="btn btn-primary">View Details</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+  <a class="btn btn-secondary btn-lg" href="/posts/" role="button">View Posts</a>
+</div>
+{% endblock %}

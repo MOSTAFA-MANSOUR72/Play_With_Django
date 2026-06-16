@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Post Form{% endblock %}
+{% block content %}
+  <div class="post-form">
+    <h1 class="mb-4">{% if form.instance.pk %}Edit Post{% else %}Create Post{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data" class="post-form" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="mb-3">
+          {{ field.label_tag }}
+          {% if field.name == 'tags' %}
+            <div class="tags-select-wrapper">
+              {{ field }}
+              <small class="form-text text-muted">Ctrl+click (or Cmd+click) to select multiple tags</small>
+            </div>
+          {% else %}
+            {{ field }}
+          {% endif %}
+          {% if field.help_text %}<small class="form-text text-muted">{{ field.help_text }}</small>{% endif %}
+          {% for error in field.errors %}
+            <div class="text-danger small">{{ error }}</div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+      <button class="btn btn-primary" type="submit">Save</button>
+      <a href="{% url 'posts_page' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}
