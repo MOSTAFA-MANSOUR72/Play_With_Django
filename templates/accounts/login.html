@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}Login - Mansour Trust{% endblock %}
+{% block content %}
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<div class="max-w-lg mx-auto">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<div class="text-center mb-stack-md">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-2">Welcome Back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Log in to manage your campaigns.</p>
+</div>
+<form method="post" novalidate>
+{% csrf_token %}
+{% for field in form %}
+<div class="mb-4">
+<label class="font-label-bold text-label-bold text-on-surface block mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+{{ field|add_class:"w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" }}
+{% for error in field.errors %}
+<p class="font-body-sm text-body-sm text-error mt-1">{{ error }}</p>
+{% endfor %}
+</div>
+{% endfor %}
+{% if form.non_field_errors %}
+<div class="bg-error-container text-on-error-container font-body-sm text-body-sm p-3 rounded mb-4">
+{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+</div>
+{% endif %}
+<button class="w-full bg-primary text-on-primary font-label-bold text-label-bold py-3 rounded hover:opacity-90 transition-colors" type="submit">Log In</button>
+</form>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-stack-md">
+Don't have an account? <a class="text-primary font-label-bold hover:underline" href="{% url 'register' %}">Register</a>
+</p>
+</div>
+</div>
+</div>
+{% endblock %}

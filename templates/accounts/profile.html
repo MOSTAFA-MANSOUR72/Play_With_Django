@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+{% block title %}My Profile - Mansour Trust{% endblock %}
+{% block content %}
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-stack-md mb-stack-lg">
+<div class="flex items-center gap-4">
+{% if user.profile_image %}
+<img src="{{ user.profile_image.url }}" alt="{{ user.first_name }}" class="w-20 h-20 rounded-full object-cover border border-outline-variant">
+{% else %}
+<div class="w-20 h-20 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline-md text-headline-md">{{ user.first_name|first }}{{ user.last_name|first }}</div>
+{% endif %}
+<div>
+<h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-surface">{{ user.first_name }} {{ user.last_name }}</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">{{ user.email }}</p>
+</div>
+</div>
+<a class="font-label-bold text-label-bold text-primary border border-primary px-4 py-2 rounded hover:bg-primary hover:text-on-primary transition-colors" href="{% url 'edit_profile' %}">Edit Profile</a>
+</div>
+
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden">
+<div class="px-stack-md py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md text-on-surface">My Projects</h2>
+<a class="font-label-bold text-label-bold text-primary hover:underline flex items-center gap-1" href="{% url 'project_create' %}">
+<span class="material-symbols-outlined text-lg">add</span> New Campaign
+</a>
+</div>
+{% if user.projects.all %}
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-on-surface-variant">
+<th class="py-3 px-stack-md font-label-bold text-label-bold">Project</th>
+<th class="py-3 px-stack-md font-label-bold text-label-bold">Status</th>
+<th class="py-3 px-stack-md font-label-bold text-label-bold">Target</th>
+<th class="py-3 px-stack-md font-label-bold text-label-bold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+{% for project in user.projects.all %}
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-stack-md">
+<div class="flex items-center gap-3">
+{% if project.cover_image %}
+<img src="{{ project.cover_image.url }}" alt="" class="w-12 h-12 rounded object-cover border border-outline-variant">
+{% else %}
+<div class="w-12 h-12 rounded bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">campaign</span>
+</div>
+{% endif %}
+<div>
+<div class="font-body-md font-semibold text-on-surface">{{ project.title }}</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Created: {{ project.created_at|date:"M d, Y" }}</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-stack-md">
+{% if project.is_active %}
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-bold text-xs">Active</span>
+{% else %}
+<span class="inline-flex items-center px-2 py-1 rounded-full bg-surface-container-highest text-on-surface-variant font-label-bold text-xs">Inactive</span>
+{% endif %}
+</td>
+<td class="py-4 px-stack-md">
+<span class="font-currency-display text-base">EGP {{ project.target|floatformat:"0" }}</span>
+</td>
+<td class="py-4 px-stack-md text-right">
+<div class="flex justify-end gap-2">
+<a class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-high" href="{% url 'project_detail' project.pk %}" title="View">
+<span class="material-symbols-outlined">visibility</span>
+</a>
+<a class="p-2 text-on-surface-variant hover:text-primary transition-colors rounded-full hover:bg-surface-container-high" href="{% url 'project_edit' project.pk %}" title="Edit">
+<span class="material-symbols-outlined">edit</span>
+</a>
+<a class="p-2 text-on-surface-variant hover:text-error transition-colors rounded-full hover:bg-error-container" href="{% url 'project_delete' project.pk %}" title="Delete">
+<span class="material-symbols-outlined">delete</span>
+</a>
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<div class="text-center py-stack-lg">
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">You haven't created any projects yet.</p>
+<a class="inline-block font-label-bold text-label-bold bg-primary text-on-primary px-6 py-3 rounded hover:opacity-90 transition-colors" href="{% url 'project_create' %}">Start Your First Campaign</a>
+</div>
+{% endif %}
+</div>
+</div>
+{% endblock %}
