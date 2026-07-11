@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Mansour Trust - Empowering Ideas{% endblock %}
+{% block content %}
+
+<section class="bg-surface border-b border-outline-variant overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+<div class="flex flex-col gap-stack-md">
+<h1 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-primary max-w-2xl">
+Empower Your Vision with Mansour Trust.
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+Join the platform where ideas meet support. Back transformative projects, support visionary creators, and build the future with trusted, transparent crowdfunding.
+</p>
+<div class="flex flex-wrap gap-stack-sm pt-4">
+<a class="font-label-bold text-label-bold bg-secondary-container text-on-secondary-container px-6 py-3 rounded hover:bg-secondary-fixed transition-colors shadow-[0_4px_12px_rgba(0,71,94,0.05)]" href="{% url 'project_list' %}">Browse Projects</a>
+<a class="font-label-bold text-label-bold text-primary border-2 border-primary px-6 py-3 rounded hover:bg-surface-container-low transition-colors" href="{% url 'project_create' %}">Start a Campaign</a>
+</div>
+</div>
+<div class="relative h-64 lg:h-[400px] w-full rounded-lg overflow-hidden border border-outline-variant">
+<img src="/media/pexels-rdne-6519855.jpg" alt="Mansour Trust" class="w-full h-full object-cover">
+</div>
+</div>
+</section>
+
+<section class="py-stack-lg bg-surface-container-lowest border-b border-outline-variant">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-stack-md text-center">
+<div class="p-stack-md border border-outline-variant rounded bg-surface shadow-[0_4px_12px_rgba(0,71,94,0.05)]">
+<span class="material-symbols-outlined text-primary text-4xl mb-2 block" style="font-variation-settings:'FILL'1;">account_balance_wallet</span>
+<div class="font-headline-lg text-headline-lg text-primary mb-1">EGP {{ total_donations|floatformat:"0" }}+</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Total Raised</div>
+</div>
+<div class="p-stack-md border border-outline-variant rounded bg-surface shadow-[0_4px_12px_rgba(0,71,94,0.05)]">
+<span class="material-symbols-outlined text-primary text-4xl mb-2 block" style="font-variation-settings:'FILL'1;">rocket_launch</span>
+<div class="font-headline-lg text-headline-lg text-primary mb-1">{{ total_projects }}+</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Projects Funded</div>
+</div>
+<div class="p-stack-md border border-outline-variant rounded bg-surface shadow-[0_4px_12px_rgba(0,71,94,0.05)]">
+<span class="material-symbols-outlined text-primary text-4xl mb-2 block" style="font-variation-settings:'FILL'1;">groups</span>
+<div class="font-headline-lg text-headline-lg text-primary mb-1">{{ total_backers }}</div>
+<div class="font-label-bold text-label-bold text-on-surface-variant uppercase tracking-wider">Backers</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="py-stack-lg bg-background">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="flex justify-between items-end mb-stack-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-2">Featured Projects</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Discover vetted initiatives driving change.</p>
+</div>
+<a class="font-label-bold text-label-bold text-primary hover:underline hidden md:inline-flex items-center gap-1" href="{% url 'project_list' %}">
+View All <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+{% if featured_projects %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md">
+{% for project in featured_projects %}
+<article class="bg-surface border border-outline-variant rounded-lg overflow-hidden shadow-[0_4px_12px_rgba(0,71,94,0.05)] hover:shadow-md transition-shadow duration-300 flex flex-col">
+<div class="relative h-48 w-full border-b border-outline-variant overflow-hidden">
+{% if project.cover_image %}
+<img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover">
+{% else %}
+<div class="w-full h-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings:'FILL'1;">campaign</span>
+</div>
+{% endif %}
+<div class="absolute top-3 right-3 bg-surface border border-outline-variant rounded px-2 py-1 flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-secondary-container text-sm" style="font-variation-settings:'FILL'1;">verified</span>
+<span class="font-label-bold text-xs text-primary">Verified</span>
+</div>
+</div>
+<div class="p-stack-md flex-grow flex flex-col">
+<div class="flex items-center gap-2 mb-2">
+{% if project.category %}
+<span class="bg-surface-container-high text-primary font-label-bold text-[11px] px-2 py-0.5 rounded">{{ project.category.name }}</span>
+{% endif %}
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-2">{{ project.title }}</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-4 flex-grow line-clamp-2">{{ project.details|truncatewords:20 }}</p>
+<div class="mb-4">
+<div class="flex justify-between font-label-bold text-label-bold mb-2">
+<span class="text-primary">EGP {{ project.target|floatformat:"0" }} <span class="text-on-surface-variant font-normal text-xs">target</span></span>
+</div>
+</div>
+<a class="block w-full font-label-bold text-label-bold bg-secondary-container text-primary py-2 rounded text-center hover:bg-secondary-fixed transition-colors" href="{% url 'project_detail' project.pk %}">
+View Campaign
+</a>
+</div>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="text-center py-stack-lg bg-surface border border-outline-variant rounded-lg">
+<span class="material-symbols-outlined text-5xl text-on-surface-variant mb-4">rocket_launch</span>
+<p class="font-headline-md text-headline-md text-on-surface-variant">No campaigns yet</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Be the first to launch a project and drive Egyptian progress.</p>
+<a class="inline-block mt-4 font-label-bold text-label-bold bg-primary text-on-primary px-6 py-3 rounded hover:opacity-90 transition-colors" href="{% url 'project_create' %}">Start a Campaign</a>
+</div>
+{% endif %}
+</div>
+</section>
+
+{% endblock %}
