@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Delete Project - Mansour Trust{% endblock %}
+{% block content %}
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<div class="max-w-lg mx-auto text-center">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<span class="material-symbols-outlined text-5xl text-error mb-4">warning</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-2">Delete Campaign</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-4">
+Are you sure you want to delete "<strong>{{ project.title }}</strong>"?
+</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md">This action cannot be undone.</p>
+<form method="post">
+{% csrf_token %}
+<div class="flex justify-center gap-4">
+<button class="bg-error text-on-error font-label-bold text-label-bold px-6 py-3 rounded hover:opacity-90 transition-colors" type="submit">Yes, Delete</button>
+<a class="font-label-bold text-label-bold text-primary border border-primary px-6 py-3 rounded hover:bg-surface-container-low transition-colors" href="{% url 'project_detail' project.pk %}">Cancel</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+{% endblock %}

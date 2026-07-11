@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}{{ title }} - Mansour Trust{% endblock %}
+{% block content %}
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<div class="max-w-2xl mx-auto">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<h1 class="font-headline-lg text-headline-lg text-primary mb-stack-md">{{ title }}</h1>
+<form method="post" enctype="multipart/form-data" novalidate>
+{% csrf_token %}
+{% for field in form %}
+{% if field.name != 'tags_input' %}
+<div class="mb-4">
+<label class="font-label-bold text-label-bold text-on-surface block mb-1" for="{{ field.id_for_label }}">{{ field.label }}</label>
+{% if field.name == 'cover_image' and form.instance.cover_image %}
+<div class="mb-2">
+<img src="{{ form.instance.cover_image.url }}" alt="" class="w-32 h-24 rounded object-cover border border-outline-variant">
+</div>
+{% endif %}
+{{ field|add_class:"w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" }}
+{% for error in field.errors %}
+<p class="font-body-sm text-body-sm text-error mt-1">{{ error }}</p>
+{% endfor %}
+</div>
+{% endif %}
+{% endfor %}
+
+<div class="mb-4">
+<label class="font-label-bold text-label-bold text-on-surface block mb-1" for="{{ form.tags_input.id_for_label }}">Tags</label>
+{{ form.tags_input|add_class:"w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" }}
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Comma-separated tag names (e.g. education, technology, environment)</p>
+</div>
+
+<div class="flex gap-4 mt-stack-md">
+<button class="bg-primary text-on-primary font-label-bold text-label-bold px-6 py-3 rounded hover:opacity-90 transition-colors" type="submit">
+{% if form.instance.pk %}Save Changes{% else %}Create Campaign{% endif %}
+</button>
+<a class="font-label-bold text-label-bold text-primary border border-primary px-6 py-3 rounded hover:bg-surface-container-low transition-colors" href="{% if form.instance.pk %}{% url 'project_detail' form.instance.pk %}{% else %}{% url 'project_list' %}{% endif %}">Cancel</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block title %}Discover Projects - Mansour Trust{% endblock %}
+{% block content %}
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg flex flex-col md:flex-row gap-gutter">
+<aside class="w-full md:w-64 flex-shrink-0">
+<div class="bg-surface-container-lowest border border-outline-variant rounded p-stack-md sticky top-24">
+<h2 class="font-headline-md text-headline-md text-primary mb-stack-sm border-b border-outline-variant pb-2">Filters</h2>
+
+<form method="get" id="filter-form">
+{% if current_sort %}<input type="hidden" name="sort" value="{{ current_sort }}">{% endif %}
+
+<div class="mb-stack-md">
+<h3 class="font-label-bold text-label-bold text-on-surface mb-2">Category</h3>
+<select name="category" class="w-full bg-surface-container-lowest border border-outline-variant rounded py-2 px-3 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" onchange="this.form.submit()">
+<option value="">All Categories</option>
+{% for cat in categories %}
+<option value="{{ cat.slug }}" {% if current_category == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="mb-stack-md">
+<h3 class="font-label-bold text-label-bold text-on-surface mb-2">Tags</h3>
+<select name="tag" class="w-full bg-surface-container-lowest border border-outline-variant rounded py-2 px-3 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" onchange="this.form.submit()">
+<option value="">All Tags</option>
+{% for tag in tags %}
+<option value="{{ tag.slug }}" {% if current_tag == tag.slug %}selected{% endif %}>{{ tag.name }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="mb-stack-md">
+<h3 class="font-label-bold text-label-bold text-on-surface mb-2">Active On Date</h3>
+<input type="date" name="date" value="{{ current_date|default:'' }}" class="w-full bg-surface-container-lowest border border-outline-variant rounded py-2 px-3 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none">
+<button class="w-full mt-2 font-label-bold text-label-bold bg-primary text-on-primary py-2 rounded hover:opacity-90 transition-colors text-sm" type="submit">Search by Date</button>
+</div>
+
+<div class="mb-stack-md">
+<h3 class="font-label-bold text-label-bold text-on-surface mb-2">Sort By</h3>
+<select name="sort" class="w-full bg-surface-container-lowest border border-outline-variant rounded py-2 px-3 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" onchange="this.form.submit()">
+<option value="newest" {% if current_sort == 'newest' or not current_sort %}selected{% endif %}>Newest First</option>
+<option value="target_desc" {% if current_sort == 'target_desc' %}selected{% endif %}>Highest Target</option>
+<option value="target_asc" {% if current_sort == 'target_asc' %}selected{% endif %}>Lowest Target</option>
+<option value="deadline" {% if current_sort == 'deadline' %}selected{% endif %}>Closest Deadline</option>
+</select>
+</div>
+
+{% if current_category or current_tag or current_date %}
+<a class="font-label-bold text-label-bold text-error hover:underline block mt-2" href="{% url 'project_list' %}">Clear Filters</a>
+{% endif %}
+</form>
+</div>
+</aside>
+
+<div class="flex-grow">
+<div class="flex justify-between items-center mb-stack-md">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Discover Projects</h1>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+Showing {{ page_obj.start_index }}-{{ page_obj.end_index }} of {{ page_obj.paginator.count }} projects
+</span>
+</div>
+
+{% if page_obj.object_list %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+{% for project in page_obj %}
+<article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden group hover:shadow-[0_4px_12px_rgba(0,71,94,0.05)] transition-shadow duration-300 flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+{% if project.cover_image %}
+<img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+{% else %}
+<div class="w-full h-full bg-surface-container-highest flex items-center justify-center text-primary group-hover:scale-105 transition-transform duration-500">
+<span class="material-symbols-outlined text-5xl" style="font-variation-settings:'FILL'1;">campaign</span>
+</div>
+{% endif %}
+<div class="absolute top-2 right-2 bg-surface/90 backdrop-blur-sm px-2 py-1 rounded flex items-center gap-1 border border-outline-variant/50">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings:'FILL'1;">verified</span>
+<span class="font-label-bold text-[10px] text-primary uppercase tracking-wider">Verified</span>
+</div>
+</div>
+<div class="p-stack-md flex flex-col flex-grow">
+<h2 class="font-headline-md text-headline-md text-primary mb-2">{{ project.title }}</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-md line-clamp-2 flex-grow">{{ project.details|truncatewords:25 }}</p>
+<div class="flex flex-wrap gap-2 mb-3">
+{% if project.category %}
+<span class="bg-surface-container-high text-primary font-label-bold text-[11px] px-2 py-0.5 rounded">{{ project.category.name }}</span>
+{% endif %}
+{% for tag in project.tags.all|slice:":3" %}
+<span class="bg-surface-container text-on-surface-variant font-label-bold text-[11px] px-2 py-0.5 rounded">{{ tag.name }}</span>
+{% endfor %}
+</div>
+<div class="mt-auto">
+<div class="flex justify-between items-end mb-1">
+<span class="font-currency-display text-currency-display text-on-surface">EGP {{ project.target|floatformat:"0" }}</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">{{ project.start_date|date:"M d, Y" }} - {{ project.end_date|date:"M d, Y" }}</span>
+</div>
+<a class="block w-full bg-secondary-container text-primary font-label-bold text-label-bold py-3 rounded text-center hover:bg-secondary-fixed transition-colors mt-3" href="{% url 'project_detail' project.pk %}">
+View Campaign
+</a>
+</div>
+</div>
+</article>
+{% endfor %}
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<div class="flex justify-center items-center gap-2 mt-stack-lg">
+{% if page_obj.has_previous %}
+<a class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-high transition-colors" href="?page={{ page_obj.previous_page_number }}{% if current_sort %}&sort={{ current_sort }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_tag %}&tag={{ current_tag }}{% endif %}{% if current_date %}&date={{ current_date }}{% endif %}">
+<span class="material-symbols-outlined">chevron_left</span>
+</a>
+{% endif %}
+{% for num in page_obj.paginator.page_range %}
+<a class="w-10 h-10 flex items-center justify-center border {% if num == page_obj.number %}border-primary bg-primary text-on-primary{% else %}border-outline-variant text-on-surface hover:bg-surface-container-high{% endif %} rounded font-label-bold text-label-bold transition-colors" href="?page={{ num }}{% if current_sort %}&sort={{ current_sort }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_tag %}&tag={{ current_tag }}{% endif %}{% if current_date %}&date={{ current_date }}{% endif %}">{{ num }}</a>
+{% endfor %}
+{% if page_obj.has_next %}
+<a class="w-10 h-10 flex items-center justify-center border border-outline-variant rounded text-on-surface-variant hover:bg-surface-container-high transition-colors" href="?page={{ page_obj.next_page_number }}{% if current_sort %}&sort={{ current_sort }}{% endif %}{% if current_category %}&category={{ current_category }}{% endif %}{% if current_tag %}&tag={{ current_tag }}{% endif %}{% if current_date %}&date={{ current_date }}{% endif %}">
+<span class="material-symbols-outlined">chevron_right</span>
+</a>
+{% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="text-center py-stack-lg">
+<span class="material-symbols-outlined text-5xl text-on-surface-variant mb-4">search_off</span>
+<p class="font-headline-md text-headline-md text-on-surface-variant">No projects found</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2">Try adjusting your filters or create a new campaign.</p>
+</div>
+{% endif %}
+</div>
+</div>
+{% endblock %}

@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+{% block title %}{{ project.title }} - Mansour Trust{% endblock %}
+{% block content %}
+<div class="max-w-container-max mx-auto px-gutter py-stack-lg">
+<div class="rounded-xl overflow-hidden mb-stack-md relative h-64 md:h-96">
+{% if project.cover_image %}
+<img src="{{ project.cover_image.url }}" alt="{{ project.title }}" class="w-full h-full object-cover">
+{% else %}
+<div class="w-full h-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-6xl text-primary" style="font-variation-settings:'FILL'1;">campaign</span>
+</div>
+{% endif %}
+</div>
+
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-stack-md mb-stack-lg">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+{% if project.category %}
+<span class="bg-surface-container-highest text-primary font-label-bold text-label-bold px-2 py-1 rounded text-xs uppercase tracking-wider">{{ project.category.name }}</span>
+{% endif %}
+<span class="flex items-center text-secondary font-label-bold text-xs">
+<span class="material-symbols-outlined text-sm mr-1" style="font-variation-settings:'FILL'1;">verified</span>
+Verified Trust Project
+</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl-mobile md:text-headline-xl text-on-background mb-stack-sm">{{ project.title }}</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl">{{ project.details }}</p>
+</div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<div class="lg:col-span-8">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">About This Project</h2>
+<div class="font-body-md text-body-md text-on-surface-variant space-y-4">
+<p>{{ project.details|linebreaks }}</p>
+</div>
+</section>
+
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">Project Details</h2>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Start Date</span>
+<p class="font-body-md text-body-md text-on-surface">{{ project.start_date|date:"F d, Y" }}</p>
+</div>
+<div>
+<span class="font-label-bold text-label-bold text-on-surface-variant">End Date</span>
+<p class="font-body-md text-body-md text-on-surface">{{ project.end_date|date:"F d, Y" }}</p>
+</div>
+<div>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Target</span>
+<p class="font-currency-display text-currency-display text-primary">EGP {{ project.target|floatformat:"0" }}</p>
+</div>
+<div>
+<span class="font-label-bold text-label-bold text-on-surface-variant">Category</span>
+<p class="font-body-md text-body-md text-on-surface">{{ project.category.name|default:"Uncategorized" }}</p>
+</div>
+</div>
+{% if project.tags.all %}
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<span class="font-label-bold text-label-bold text-on-surface-variant block mb-2">Tags</span>
+<div class="flex flex-wrap gap-2">
+{% for tag in project.tags.all %}
+<span class="bg-surface-container text-on-surface-variant font-label-bold text-xs px-3 py-1 rounded">{{ tag.name }}</span>
+{% endfor %}
+</div>
+</div>
+{% endif %}
+</section>
+
+{% if recent_donors %}
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-stack-sm">Recent Backers</h2>
+<div class="divide-y divide-outline-variant">
+{% for donation in recent_donors %}
+<div class="flex items-center justify-between py-3 first:pt-0 last:pb-0">
+<div class="flex items-center gap-3">
+{% if donation.donor.profile_image %}
+<img src="{{ donation.donor.profile_image.url }}" alt="" class="w-10 h-10 rounded-full object-cover border border-outline-variant">
+{% else %}
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-bold text-sm">
+{{ donation.donor.first_name|first }}{{ donation.donor.last_name|first }}
+</div>
+{% endif %}
+<div>
+<p class="font-label-bold text-label-bold text-on-surface">{{ donation.donor.get_full_name }}</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">{{ donation.created_at|date:"M d, Y" }}</p>
+</div>
+</div>
+<span class="font-currency-display text-base text-primary">EGP {{ donation.amount|floatformat:"0" }}</span>
+</div>
+{% endfor %}
+</div>
+</section>
+{% endif %}
+</div>
+
+<div class="lg:col-span-4 sticky top-24 flex flex-col gap-stack-md">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md shadow-sm">
+<div class="mb-4">
+<div class="flex justify-between items-end mb-2">
+<span class="font-currency-display text-currency-display text-primary">EGP {{ total_raised|floatformat:"0" }}</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">raised of EGP {{ project.target|floatformat:"0" }}</span>
+</div>
+<div class="w-full bg-[#EDF2F7] rounded-full h-2 mb-2 overflow-hidden">
+<div class="bg-gradient-to-r from-primary-container to-secondary-container h-2 rounded-full" style="width: {{ progress }}%"></div>
+</div>
+<div class="flex justify-between text-body-sm font-body-sm text-on-surface-variant">
+<span>{{ progress }}% Funded</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">schedule</span> {{ project.start_date|date:"M d, Y" }} - {{ project.end_date|date:"M d, Y" }}</span>
+</div>
+</div>
+
+<div class="flex items-center gap-2 mb-stack-md">
+{% if project.is_active %}
+<span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-label-bold bg-surface-container-high text-primary">
+<span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim mr-1.5"></span> Active
+</span>
+{% else %}
+<span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-label-bold bg-surface-container-highest text-on-surface-variant">Inactive</span>
+{% endif %}
+<span class="font-body-sm text-body-sm text-on-surface-variant">{{ backer_count }} Backer{{ backer_count|pluralize }}</span>
+</div>
+
+{% if user != project.owner %}
+<form method="post" action="{% url 'donate' project.pk %}">
+{% csrf_token %}
+<div class="mb-4">
+<label class="font-label-bold text-label-bold text-on-surface block mb-1" for="{{ donation_form.amount.id_for_label }}">Donation Amount (EGP)</label>
+{{ donation_form.amount|add_class:"w-full bg-surface-container-lowest border border-outline-variant rounded px-3 py-2 text-body-sm font-body-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none" }}
+</div>
+<div class="mb-4 flex items-center gap-2">
+{{ donation_form.anonymous|add_class:"form-checkbox text-primary rounded border-outline-variant focus:ring-primary w-4 h-4" }}
+<label class="font-body-sm text-body-sm text-on-surface-variant cursor-pointer" for="{{ donation_form.anonymous.id_for_label }}">Donate anonymously</label>
+</div>
+{% if user.is_authenticated %}
+<button class="w-full bg-secondary-container text-primary font-label-bold text-label-bold py-3 rounded hover:bg-secondary-fixed transition-colors flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined">favorite</span>
+Support this Project
+</button>
+{% else %}
+<a class="block w-full text-center bg-secondary-container text-primary font-label-bold text-label-bold py-3 rounded hover:bg-secondary-fixed transition-colors" href="{% url 'login' %}?next={{ request.path }}">
+Log in to Donate
+</a>
+{% endif %}
+</form>
+{% endif %}
+
+{% if user == project.owner %}
+<div class="flex flex-col gap-2 pt-4 border-t border-outline-variant mt-4">
+<span class="font-label-bold text-label-bold text-on-surface-variant mb-1">Owner Actions</span>
+<a class="w-full block text-center border border-primary text-primary font-label-bold text-label-bold py-2 px-4 rounded hover:bg-surface-container-low transition-colors" href="{% url 'project_edit' project.pk %}">Edit Project</a>
+<a class="w-full block text-center text-error font-label-bold text-label-bold py-2 px-4 rounded hover:bg-error-container hover:text-on-error-container transition-colors" href="{% url 'project_delete' project.pk %}">Delete Project</a>
+</div>
+{% endif %}
+</div>
+
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-stack-md">
+<h3 class="font-label-bold text-label-bold text-on-surface uppercase tracking-wider mb-4">Project Creator</h3>
+<div class="flex items-center gap-4">
+{% if project.owner.profile_image %}
+<img src="{{ project.owner.profile_image.url }}" alt="{{ project.owner.first_name }}" class="w-12 h-12 rounded-full object-cover border border-outline-variant">
+{% else %}
+<div class="w-12 h-12 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-bold">{{ project.owner.first_name|first }}{{ project.owner.last_name|first }}</div>
+{% endif %}
+<div>
+<h4 class="font-label-bold text-label-bold text-on-surface">{{ project.owner.first_name }} {{ project.owner.last_name }}</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">{{ project.owner.email }}</p>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-outline-variant flex justify-between items-center">
+<span class="flex items-center gap-1 font-body-sm text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings:'FILL'1;">verified_user</span> Identity Verified
+</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+{% endblock %}
